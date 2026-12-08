@@ -1,0 +1,945 @@
+.auction-communication-launcher {
+  position: fixed;
+  right: max(14px, env(safe-area-inset-right));
+  bottom: max(14px, env(safe-area-inset-bottom));
+  z-index: 25;
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  border: 1px solid #c6f36a58;
+  border-radius: 999px;
+  color: #17200b;
+  background: #c6f36a;
+  box-shadow: 0 8px 26px #0008;
+  font: 700 12px 'DM Sans', system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.auction-communication-launcher b,
+.communication-tabs button > span {
+  min-width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  padding: 0 4px;
+  border-radius: 999px;
+  color: #fff;
+  background: #d65050;
+  font-size: 10px;
+}
+
+.auction-communication-launcher.is-open {
+  display: none;
+}
+
+.auction-communication-panel {
+  position: fixed;
+  z-index: 24;
+  right: 18px;
+  bottom: 18px;
+  width: min(350px, 34vw);
+  max-height: calc(100dvh - 100px);
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #90ab7145;
+  border-radius: 18px 18px 12px 12px;
+  color: #e8edf4;
+  background: linear-gradient(155deg, #17231f 0%, #111923 45%, #0c121a 100%);
+  box-shadow: 0 16px 42px #000a, 0 0 0 1px #c6f36a0b;
+  backdrop-filter: blur(20px);
+}
+
+.auction-communication-panel::before {
+  position: absolute;
+  top: 0;
+  right: 16px;
+  left: 16px;
+  height: 2px;
+  border-radius: 0 0 3px 3px;
+  background: linear-gradient(90deg, transparent, #c6f36a9c 35%, #8edc85 65%, transparent);
+  content: '';
+  pointer-events: none;
+}
+
+.communication-panel-heading,
+.communication-voice-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.communication-panel-heading {
+  min-height: 31px;
+  padding: 5px 8px 3px;
+}
+
+.communication-panel-heading h2 {
+  margin: 0;
+  font: 700 12px var(--heading);
+}
+
+.communication-panel-heading > button,
+.communication-team-member-list button,
+.communication-icon-action {
+  min-width: 26px;
+  min-height: 26px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid #ffffff16;
+  border-radius: 9px;
+  color: #c5ceda;
+  background: #ffffff08;
+  cursor: pointer;
+}
+
+.communication-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 0 6px 3px;
+  border-bottom: 1px solid #c6f36a12;
+}
+
+.communication-tabs button {
+  min-height: 27px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  border: 0;
+  border-radius: 9px;
+  color: #9da8b7;
+  background: transparent;
+  font: 700 9px 'DM Sans', system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.communication-tabs button.is-active {
+  color: #d7f0a8;
+  background: #c6f36a14;
+}
+
+.communication-tabs button > i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #91d782;
+  box-shadow: 0 0 10px #91d782aa;
+}
+
+.communication-scope,
+.communication-channel-row {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px 5px;
+  color: #9da8b7;
+  font-size: 8px;
+}
+
+.communication-channel-row {
+  grid-template-columns: auto minmax(0, 1fr) 25px;
+}
+
+.communication-channel-row .communication-reports-action {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.communication-online-count {
+  justify-self: start;
+  color: #9eac9a;
+  font-size: 8px;
+  white-space: nowrap;
+}
+
+.communication-select-wrap {
+  position: relative;
+  min-width: 0;
+}
+
+.communication-select-wrap select {
+  width: 100%;
+  min-height: 26px;
+  appearance: none;
+  padding: 0 24px 0 8px;
+  border: 1px solid #ffffff16;
+  border-radius: 8px;
+  color: #e0e7ef;
+  background: #1b2431;
+  font: 600 9px 'DM Sans', system-ui, sans-serif;
+}
+
+.communication-select-wrap > svg {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  pointer-events: none;
+}
+
+.communication-inline-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 7px 12px;
+  color: #ffb9b9;
+  background: #ff555510;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.communication-inline-error > button {
+  flex: 0 0 auto;
+  margin-left: auto;
+  border: 0;
+  color: inherit;
+  background: transparent;
+}
+
+.communication-chat,
+.communication-voice {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.auction-communication-panel.is-voice-panel {
+  min-height: 0;
+  max-height: min(65dvh, 500px);
+}
+
+.is-voice-panel .communication-voice {
+  flex: 0 1 auto;
+}
+
+.communication-reports-action {
+  position: relative;
+  width: 25px;
+  height: 25px;
+  min-width: 25px;
+  min-height: 25px;
+}
+
+.communication-reports-action b {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 14px;
+  height: 14px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: white;
+  background: #d65050;
+  font-size: 8px;
+}
+
+.communication-messages {
+  min-height: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  overflow: auto;
+  padding: 10px 12px;
+  overscroll-behavior: contain;
+}
+
+.auction-communication-panel,
+.auction-communication-panel * {
+  scrollbar-width: none;
+}
+
+.auction-communication-panel *::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.communication-load-older {
+  align-self: center;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid #ffffff14;
+  border-radius: 8px;
+  color: #b7c3d1;
+  background: #ffffff08;
+  font-size: 10px;
+}
+
+.communication-message {
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+}
+
+.communication-message.is-own {
+  flex-direction: row-reverse;
+}
+
+.communication-message-avatar {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid #ffffff12;
+  border-radius: 50%;
+  color: #d8e6bf;
+  background: #25303e;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.communication-message-avatar img,
+.communication-team-badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.communication-message-content {
+  width: auto;
+  min-width: 0;
+  max-width: min(58%, 240px);
+  padding: 4px 6px;
+  border: 1px solid #ffffff0d;
+  border-radius: 4px 11px 11px;
+  background: #ffffff08;
+}
+
+.communication-message:not(.is-own) .communication-message-content {
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: min(42%, 100px);
+  padding: 3px 4px;
+}
+
+.communication-message:not(.is-own) .communication-message-meta {
+  gap: 2px;
+}
+
+.communication-message:not(.is-own) .communication-message-meta > strong {
+  max-width: 60px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.communication-message:not(.is-own) .communication-team-badge {
+  max-width: 48px;
+}
+
+.communication-message:not(.is-own) .communication-message-meta time {
+  margin-left: 0;
+  font-size: 7px;
+}
+
+.communication-message:not(.is-own) .communication-message-content > p {
+  margin-top: 3px;
+  font-size: 9px;
+  line-height: 1.3;
+}
+
+.communication-message-reply {
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  min-height: 22px;
+  flex: 0 0 22px;
+  align-self: flex-end;
+  margin-bottom: 1px;
+  border-radius: 7px;
+}
+
+.communication-message.is-own .communication-message-content {
+  border-color: #c6f36a22;
+  border-radius: 11px 4px 11px 11px;
+  background: #c6f36a12;
+}
+
+.communication-message.is-own .communication-message-meta {
+  gap: 3px;
+}
+
+.communication-message.is-own .communication-message-meta > strong {
+  font-size: 8px;
+}
+
+.communication-message.is-own .communication-message-meta time {
+  font-size: 7px;
+}
+
+.communication-message-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.communication-message-meta > strong {
+  color: #d8e8bd;
+  font-size: 9px;
+}
+
+.communication-message-meta time {
+  margin-left: auto;
+  color: #7f8a99;
+  font-size: 8px;
+}
+
+.communication-team-badge {
+  max-width: 105px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  overflow: hidden;
+  color: #99a6b5;
+  font-size: 8px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.communication-team-badge img {
+  width: 12px;
+  height: 12px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+}
+
+.communication-message-content > p {
+  margin: 4px 0 0;
+  color: #e1e6ed;
+  font-size: 11px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.communication-message.is-own .communication-message-content > p {
+  margin-top: 4px;
+}
+
+.communication-reply-quote,
+.communication-replying {
+  display: grid;
+  gap: 2px;
+  padding: 4px 6px;
+  border-left: 2px solid #c6f36a9c;
+  border-radius: 0 5px 5px 0;
+  background: #c6f36a0b;
+}
+
+.communication-reply-quote {
+  margin: 4px 0;
+}
+
+.communication-reply-quote strong,
+.communication-replying strong {
+  overflow: hidden;
+  color: #cbe8a1;
+  font-size: 8px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.communication-reply-quote span,
+.communication-replying span {
+  display: -webkit-box;
+  overflow: hidden;
+  color: #aab5c2;
+  font-size: 9px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.communication-system-message {
+  align-self: center;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border: 1px solid #c6f36a18;
+  border-radius: 999px;
+  color: #b7c6a0;
+  background: #c6f36a08;
+  font-size: 9px;
+}
+
+.communication-empty {
+  margin: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  color: #8491a1;
+  font-size: 10px;
+  text-align: center;
+}
+
+.communication-compose {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 30px;
+  align-items: end;
+  gap: 3px;
+  padding: 5px 7px;
+  border-top: 1px solid #c6f36a19;
+  background: #0e1718;
+}
+
+.communication-replying {
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr) 24px;
+  align-items: center;
+  padding: 5px 7px;
+}
+
+.communication-replying > div {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.communication-replying button {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 6px;
+  color: #b7c3d1;
+  background: #ffffff0a;
+}
+
+.communication-compose textarea {
+  width: 100%;
+  min-height: 30px;
+  max-height: 58px;
+  resize: none;
+  padding: 6px 7px;
+  border: 1px solid #82966d35;
+  border-radius: 8px;
+  outline: none;
+  color: #e8edf4;
+  background: #17211f;
+  font: 11px/1.35 'DM Sans', system-ui, sans-serif;
+}
+
+.communication-compose textarea:focus {
+  border-color: #c6f36a65;
+}
+
+.communication-compose textarea::placeholder {
+  color: #7c8797;
+}
+
+.communication-send {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 10px;
+  color: #17200b;
+  background: #c6f36a;
+}
+
+.communication-send:disabled {
+  color: #8b95a0;
+  background: #313b48;
+}
+
+.communication-compose > small {
+  grid-column: 1 / 2;
+  justify-self: end;
+  color: #6f7a89;
+  font-size: 8px;
+}
+
+.communication-team-members,
+.communication-reports {
+  flex: 0 0 auto;
+  max-height: 135px;
+  overflow: auto;
+  border-top: 1px solid #ffffff0c;
+  border-bottom: 1px solid #ffffff0c;
+  scrollbar-width: thin;
+}
+
+.communication-team-members summary,
+.communication-reports summary {
+  min-height: 30px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  color: #b7c3d1;
+  font-size: 9px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.communication-team-members summary::-webkit-details-marker,
+.communication-reports summary::-webkit-details-marker {
+  display: none;
+}
+
+.communication-team-member-list > div,
+.communication-report {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 4px 10px;
+  color: #c9d1da;
+  font-size: 9px;
+}
+
+.communication-team-member-list form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 34px;
+  gap: 5px;
+  padding: 5px 10px;
+}
+
+.communication-team-member-list select {
+  min-height: 32px;
+  min-width: 0;
+  padding: 0 7px;
+  border: 1px solid #ffffff18;
+  border-radius: 7px;
+  color: #d9e0e8;
+  background: #1a2330;
+  font-size: 9px;
+}
+
+.communication-team-member-list button {
+  min-width: 28px;
+  min-height: 28px;
+}
+
+.communication-report button {
+  min-height: 28px;
+  padding: 0 7px;
+  border: 1px solid #ffffff14;
+  border-radius: 7px;
+  color: #d4dfc6;
+  background: #ffffff08;
+  font-size: 8px;
+}
+
+.communication-report {
+  display: grid;
+  justify-content: stretch;
+  border-top: 1px solid #ffffff0b;
+}
+
+.communication-report p,
+.communication-report small {
+  margin: 0;
+  color: #aab5c2;
+  overflow-wrap: anywhere;
+}
+
+.communication-report div {
+  display: flex;
+  gap: 5px;
+}
+
+.communication-voice {
+  padding: 7px 10px;
+  gap: 7px;
+  overflow: auto;
+}
+
+.communication-voice-status {
+  justify-content: flex-start;
+  min-height: 30px;
+  padding: 4px 7px;
+  border: 1px solid #ffffff10;
+  border-radius: 10px;
+  background: #ffffff05;
+}
+
+.communication-voice-status > div {
+  min-width: 0;
+  flex: 1;
+  display: grid;
+  gap: 3px;
+}
+
+.communication-voice-status strong {
+  font-size: 11px;
+}
+
+.communication-voice-status small {
+  color: #94a0ae;
+  font-size: 9px;
+}
+
+.communication-voice-status-dot,
+.communication-speaking-indicator,
+.communication-online-dot {
+  width: 9px;
+  height: 9px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #727d8b;
+}
+
+.communication-voice-status-dot.status-connected,
+.communication-online-dot.is-online {
+  background: #8edc85;
+  box-shadow: 0 0 8px #8edc8566;
+}
+
+.communication-voice-status-dot.status-connecting,
+.communication-voice-status-dot.status-reconnecting {
+  background: #efbd67;
+  animation: communication-pulse 1s infinite alternate;
+}
+
+.communication-voice-status-dot.status-disconnected {
+  background: #ef7c7c;
+}
+
+.communication-voice-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #c7d0dc;
+  font-size: 9px;
+}
+
+.communication-voice-error {
+  margin: 0;
+  padding: 8px;
+  border-radius: 8px;
+  color: #ffc0c0;
+  background: #ff555510;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.communication-voice-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+
+.communication-voice-controls button,
+.communication-join-voice {
+  min-height: 32px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  padding: 0 9px;
+  border: 1px solid #ffffff16;
+  border-radius: 10px;
+  color: #d8e2eb;
+  background: #ffffff08;
+  font: 700 10px 'DM Sans', system-ui, sans-serif;
+}
+
+.communication-voice-controls button.is-live,
+.communication-join-voice {
+  border-color: #c6f36a3c;
+  color: #d7f0a8;
+  background: #c6f36a10;
+}
+
+.communication-voice-controls .communication-leave-voice {
+  color: #ffbcbc;
+  background: #ff575710;
+}
+
+.communication-join-voice {
+  width: 100%;
+}
+
+.communication-join-voice:disabled {
+  opacity: .7;
+}
+
+.communication-voice-users {
+  display: grid;
+  gap: 4px;
+}
+
+.communication-voice-users h3 {
+  margin: 0;
+  color: #aeb9c7;
+  font-size: 10px;
+}
+
+.communication-voice-user {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px;
+  border: 1px solid #ffffff0e;
+  border-radius: 9px;
+  background: #ffffff04;
+}
+
+.communication-speaking-indicator.is-speaking {
+  background: #8edc85;
+  box-shadow: 0 0 10px #8edc85;
+}
+
+.communication-voice-name {
+  min-width: 0;
+  flex: 1;
+  display: grid;
+  gap: 2px;
+}
+
+.communication-voice-name strong {
+  overflow: hidden;
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.communication-voice-name small {
+  color: #8f9aa8;
+  font-size: 8px;
+}
+
+.communication-mic-state {
+  color: #9eabb9;
+}
+
+.auction-voice-compact-status {
+  position: fixed;
+  z-index: 24;
+  right: max(14px, env(safe-area-inset-right));
+  bottom: max(68px, calc(env(safe-area-inset-bottom) + 60px));
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 9px;
+  border: 1px solid #8edc853b;
+  border-radius: 999px;
+  color: #d3e6bf;
+  background: #111a16ed;
+  box-shadow: 0 5px 18px #0008;
+  font-size: 9px;
+}
+
+.auction-voice-compact-status > button {
+  border: 0;
+  color: #c6f36a;
+  background: transparent;
+  font-size: 9px;
+}
+
+.is-spinning {
+  animation: communication-spin 1s linear infinite;
+}
+
+@keyframes communication-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes communication-pulse {
+  to { opacity: .45; }
+}
+
+@media (max-width: 1199px) {
+  .auction-communication-panel {
+    top: var(--communication-sheet-top, 120px);
+    right: 8px;
+    bottom: max(8px, env(safe-area-inset-bottom));
+    left: 8px;
+    width: auto;
+    max-height: none;
+    min-height: 200px;
+    border-radius: 16px 16px 12px 12px;
+  }
+
+  .auction-communication-panel.is-voice-panel {
+    top: auto;
+    bottom: max(8px, env(safe-area-inset-bottom));
+    height: auto;
+    max-height: min(48dvh, 390px);
+    min-height: 0;
+  }
+
+  .auction-communication-panel.is-chat-panel {
+    top: max(var(--communication-sheet-top, 120px), calc(100dvh - min(44dvh, 300px)));
+    bottom: max(8px, env(safe-area-inset-bottom));
+    max-height: min(44dvh, 300px);
+    min-height: min(145px, 32dvh);
+  }
+
+  .is-voice-panel .communication-voice {
+    flex: 0 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 680px) {
+  .auction-communication-launcher {
+    right: max(10px, env(safe-area-inset-right));
+    bottom: max(10px, env(safe-area-inset-bottom));
+    min-height: 42px;
+    gap: 6px;
+    padding: 0 11px;
+    font-size: 10px;
+  }
+
+  .auction-communication-panel {
+    right: 6px;
+    bottom: max(6px, env(safe-area-inset-bottom));
+    left: 6px;
+  }
+
+  .communication-tabs {
+    padding: 0 5px 2px;
+  }
+
+  .communication-scope,
+  .communication-channel-row {
+    padding: 2px 7px 4px;
+  }
+
+  .communication-messages {
+    gap: 7px;
+    padding: 8px;
+  }
+
+  .auction-voice-compact-status {
+    right: max(10px, env(safe-area-inset-right));
+    bottom: max(61px, calc(env(safe-area-inset-bottom) + 54px));
+  }
+
+  .auction-communication-panel.is-voice-panel {
+    right: 6px;
+    left: 6px;
+    max-height: min(48dvh, 360px);
+  }
+
+  .auction-communication-panel.is-chat-panel {
+    right: 6px;
+    left: 6px;
+    top: max(var(--communication-sheet-top, 120px), calc(100dvh - min(44dvh, 280px)));
+    max-height: min(44dvh, 280px);
+  }
+}

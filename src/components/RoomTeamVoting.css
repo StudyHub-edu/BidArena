@@ -1,0 +1,151 @@
+.room-team-voting {
+  padding: 16px;
+  border: 1px solid #ffffff12;
+  border-radius: 14px;
+  background: #161d27;
+}
+
+.room-team-voting-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.room-team-voting-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 0;
+  color: #f0f3f5;
+  font: 750 17px var(--heading);
+}
+
+.room-team-voting-heading h2 svg {
+  color: #c6f36a;
+}
+
+.room-team-voting-heading p {
+  margin: 7px 0 0;
+  color: #98a4b0;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.room-team-voting-refresh {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid #ffffff18;
+  border-radius: 8px;
+  color: #c6f36a;
+  background: #101721;
+  cursor: pointer;
+}
+
+.room-team-voting-list {
+  display: grid;
+  gap: 7px;
+}
+
+.room-team-voting-row {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 9px;
+  border: 1px solid #ffffff12;
+  border-radius: 10px;
+  background: #101721;
+}
+
+.room-team-voting-row.is-my-vote {
+  border-color: #c6f36a55;
+  background: #c6f36a0a;
+}
+
+.room-team-voting-logo {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 9px;
+  color: #c6f36a;
+  background: #242d34;
+}
+
+.room-team-voting-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.room-team-voting-row > strong {
+  overflow: hidden;
+  color: #eef2f4;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.room-team-voting-count,
+.room-team-voting-total,
+.room-team-voting-message {
+  color: #aab5c0;
+  font-size: 10px;
+}
+
+.room-team-voting-confirmation {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0 0 10px;
+  color: #b7c1cc;
+  font-size: 11px;
+}
+
+.room-team-voting-confirmation svg,
+.room-team-voting-confirmation strong {
+  color: #c6f36a;
+}
+
+.room-team-voting-empty {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 18px 10px;
+  color: #aab5c0;
+  font-size: 11px;
+}
+
+.room-team-voting-empty svg {
+  color: #c6f36a;
+}
+
+.room-team-voting-total {
+  display: block;
+  margin-top: 10px;
+  text-align: right;
+}
+
+@media (max-width: 560px) {
+  .room-team-voting-row {
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+    gap: 7px;
+  }
+
+  .room-team-voting-logo {
+    grid-row: span 2;
+  }
+
+  .room-team-voting-row > .button {
+    grid-column: 2 / -1;
+    width: 100%;
+    justify-content: center;
+  }
+}

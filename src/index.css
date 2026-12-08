@@ -1,0 +1,8 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+:root{font-family:'DM Sans',system-ui,sans-serif;color:#f5f6f8;background:#10141d;font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-optical-sizing:auto;font-weight:400;--bg:#10141d;--surface:#171e2b;--surface-2:#1c2432;--line:rgba(255,255,255,.085);--lime:#c6f36a;--gold:#d9b76e;--text:#f5f6f8;--muted:#9ca3af;--red:#f04444;--heading:'Manrope','DM Sans',sans-serif}*{box-sizing:border-box}html{min-width:320px;scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;min-width:320px;min-height:100vh}button,input,select{font:inherit}button,a{-webkit-tap-highlight-color:transparent}a{color:inherit;text-decoration:none}button{color:inherit}::selection{background:rgba(198,243,106,.28);color:var(--text)}
+html,body,#root{max-width:100%;overflow-x:clip}
+@media(max-width:319px){html,body{min-width:0}}
+html{scrollbar-width:none}
+*,*::before,*::after{scrollbar-width:none!important}
+*::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}

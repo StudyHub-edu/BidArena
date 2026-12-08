@@ -1,0 +1,532 @@
+.xi-page {
+  width: min(100%, 1120px);
+  margin: 0 auto;
+  padding-bottom: 32px;
+}
+
+.xi-heading,
+.xi-section-heading,
+.xi-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.xi-heading {
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.xi-heading h1 {
+  margin: 5px 0 0;
+  font: 800 clamp(28px, 6vw, 42px) var(--heading);
+}
+
+.xi-heading h1 span {
+  color: #c6f36a;
+}
+
+.xi-heading p,
+.xi-helper,
+.xi-submitted-at {
+  color: #97a2af;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.xi-heading p {
+  margin: 7px 0 0;
+}
+
+.xi-notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 13px;
+  border: 1px solid #c6f36a35;
+  border-radius: 10px;
+  color: #d7f3a5;
+  background: #c6f36a0b;
+  font-size: 12px;
+}
+
+.xi-team-summary,
+.xi-host-settings,
+.xi-selection,
+.xi-gate,
+.xi-empty {
+  padding: 16px;
+  border: 1px solid #ffffff12;
+  border-radius: 14px;
+  background: #161d27;
+}
+
+.xi-team-summary {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) 2fr;
+  gap: 10px 24px;
+  align-items: center;
+}
+
+.xi-team-summary label,
+.xi-settings-grid label,
+.xi-lineup-controls label,
+.xi-player-tools label,
+.xi-weight-grid label {
+  display: grid;
+  gap: 6px;
+  color: #aab4c0;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.xi-team-summary select,
+.xi-settings-grid input,
+.xi-lineup-controls select,
+.xi-player-tools input,
+.xi-player-tools select,
+.xi-weight-grid input {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 1px solid #ffffff18;
+  border-radius: 9px;
+  color: #edf0f3;
+  background: #101721;
+  font: inherit;
+}
+
+.xi-summary-metrics {
+  display: flex;
+  justify-content: flex-end;
+  gap: 22px;
+}
+
+.xi-summary-metrics span {
+  display: grid;
+  gap: 3px;
+}
+
+.xi-summary-metrics small {
+  color: #82909d;
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: .08em;
+}
+
+.xi-summary-metrics strong {
+  color: #eef1f4;
+  font: 750 20px var(--heading);
+}
+
+.xi-submitted-at {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.xi-gate {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  border-color: #efb75b35;
+  color: #efc87e;
+}
+
+.xi-gate p {
+  margin: 5px 0 0;
+  color: #aab4c0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.xi-section-heading {
+  margin-bottom: 14px;
+}
+
+.xi-section-heading h2 {
+  margin: 3px 0 0;
+  color: #f0f2f4;
+  font: 750 17px var(--heading);
+}
+
+.xi-section-heading > svg {
+  color: #c6f36a;
+}
+
+.xi-settings-grid,
+.xi-weight-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.xi-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 13px 0;
+  color: #bec7d0;
+  font-size: 11px;
+}
+
+.xi-check input {
+  accent-color: #c6f36a;
+}
+
+.xi-actions {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  margin-top: 15px;
+}
+
+.xi-status-list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #ffffff12;
+  color: #b6c0cb;
+  font-size: 11px;
+}
+
+.xi-status-list strong {
+  width: 100%;
+  color: #e5e9ef;
+}
+
+.xi-status-list span {
+  padding: 5px 8px;
+  border: 1px solid #ffffff12;
+  border-radius: 7px;
+  background: #ffffff06;
+}
+
+.xi-weight-total {
+  color: #f0bf6a;
+  font-size: 12px;
+}
+
+.xi-weight-total.valid {
+  color: #c6f36a;
+}
+
+.xi-weight-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.xi-weight-grid input {
+  min-height: 35px;
+}
+
+.xi-selection {
+  overflow: hidden;
+}
+
+.xi-state {
+  flex: 0 0 auto;
+  padding: 6px 9px;
+  border-radius: 20px;
+  color: #c2cbd5;
+  background: #ffffff0b;
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.xi-state.is-submitted {
+  color: #d7f3a5;
+  background: #c6f36a16;
+}
+
+.xi-progress {
+  position: relative;
+  height: 7px;
+  margin: 23px 0 27px;
+  border-radius: 10px;
+  background: #ffffff12;
+}
+
+.xi-progress > span {
+  height: 100%;
+  display: block;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #9dc34e, #d2f879);
+  transition: width .18s ease;
+}
+
+.xi-progress small {
+  position: absolute;
+  top: 11px;
+  right: 0;
+  color: #9da8b4;
+  font-size: 10px;
+}
+
+.xi-lineup-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.xi-formation {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  margin: 14px 0;
+  padding: 14px;
+  border: 1px solid #c6f36a24;
+  border-radius: 14px;
+  background:
+    radial-gradient(ellipse at center, #c6f36a08 0, transparent 70%),
+    repeating-linear-gradient(0deg, transparent 0 33px, #ffffff08 34px 35px),
+    #101b1b;
+}
+
+.xi-formation-player {
+  position: relative;
+  min-width: 0;
+  min-height: 94px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 11px 34px 10px 12px;
+  border: 1px solid #ffffff18;
+  border-radius: 10px;
+  background: #172229e8;
+}
+
+.xi-formation-player > strong {
+  overflow: hidden;
+  color: #eef2f5;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.xi-formation-player > small {
+  color: #9eabb5;
+  font-size: 9px;
+  line-height: 1.35;
+}
+
+.xi-position {
+  position: absolute;
+  top: 8px;
+  right: 9px;
+  color: #c6f36a;
+  font: 750 12px var(--heading);
+}
+
+.xi-player-badges {
+  display: flex;
+  gap: 4px;
+}
+
+.xi-player-badges b {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: #d7f3a5;
+  font-size: 9px;
+}
+
+.xi-order-actions {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  display: grid;
+}
+
+.xi-order-actions button {
+  width: 26px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 5px;
+  color: #bfc9d2;
+  background: #ffffff0b;
+}
+
+.xi-order-actions button:disabled {
+  opacity: .35;
+}
+
+.xi-formation-empty {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 72px;
+  color: #93a0ad;
+  font-size: 12px;
+}
+
+.xi-player-tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 190px;
+  gap: 10px;
+  margin: 15px 0 10px;
+}
+
+.xi-search input,
+.xi-filter select {
+  min-height: 40px;
+}
+
+.xi-squad-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.xi-squad-player {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr) 28px;
+  align-items: center;
+  gap: 10px;
+  padding: 9px;
+  border: 1px solid #ffffff12;
+  border-radius: 10px;
+  color: inherit;
+  text-align: left;
+  background: #101721;
+}
+
+.xi-squad-player.is-selected {
+  border-color: #c6f36a65;
+  background: #c6f36a0d;
+}
+
+.xi-squad-player:disabled:not(.is-selected) {
+  opacity: .55;
+}
+
+.xi-photo {
+  width: 58px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 8px;
+  color: #c6f36a;
+  background: #29313a;
+}
+
+.xi-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+}
+
+.xi-player-copy {
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.xi-player-copy strong,
+.xi-player-copy small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.xi-player-copy strong {
+  color: #edf1f3;
+  font-size: 12px;
+}
+
+.xi-player-copy small {
+  color: #99a5b1;
+  font-size: 9px;
+}
+
+.xi-checkmark {
+  width: 25px;
+  height: 25px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ffffff20;
+  border-radius: 50%;
+  color: #c6f36a;
+  font-size: 16px;
+}
+
+.xi-helper {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  margin: 11px 0 0;
+  font-size: 10px;
+}
+
+.xi-empty {
+  text-align: center;
+}
+
+.xi-empty h2 {
+  color: #edf1f3;
+}
+
+.xi-empty p {
+  color: #97a2af;
+}
+
+@media (max-width: 760px) {
+  .xi-settings-grid,
+  .xi-weight-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .xi-squad-list {
+    grid-template-columns: 1fr;
+  }
+
+  .xi-formation {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 9px;
+    gap: 7px;
+  }
+}
+
+@media (max-width: 520px) {
+  .xi-team-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .xi-summary-metrics {
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .xi-lineup-controls,
+  .xi-player-tools {
+    grid-template-columns: 1fr;
+  }
+
+  .xi-heading > .button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .xi-settings-grid {
+    gap: 8px;
+  }
+
+  .xi-settings-grid input {
+    min-height: 42px;
+  }
+
+  .xi-actions > .button {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+}
